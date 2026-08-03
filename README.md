@@ -96,6 +96,10 @@ Gioco:
 
 ## Note di sviluppo
 
+Login e registrazione utenti sono temporaneamente disattivati in `src/lib/features.js` tramite
+`AUTH_ENABLED = false`. Form, funzioni e integrazione dati restano nel progetto e possono essere
+riattivati impostando il flag a `true` dopo la pubblicazione della privacy policy.
+
 L'autenticazione admin e volutamente basilare: il backend centralizza comunque l'endpoint di login e le credenziali possono essere sostituite con variabili ambiente:
 
 ```bash

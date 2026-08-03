@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { CalendarDays, Gamepad2, Home, Shield, Trophy, UserCircle } from 'lucide-react';
 import { getCurrentUser, isAdminUser } from './lib/api.js';
 import { BRAND_LOGO_URL, BRAND_NAME } from './lib/brand.js';
+import { AUTH_ENABLED } from './lib/features.js';
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -77,7 +78,7 @@ export default function App() {
           </NavLink>
           <NavLink to="/account">
             <UserCircle size={18} />
-            {user ? user.displayName : 'Accedi'}
+            {AUTH_ENABLED ? (user ? user.displayName : 'Accedi') : 'Account in pausa'}
           </NavLink>
           {isAdminUser(user) && (
             <NavLink to="/admin">

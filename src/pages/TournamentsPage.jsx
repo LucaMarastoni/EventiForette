@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SectionTitle from '../components/SectionTitle.jsx';
 import { api, getCurrentUser } from '../lib/api.js';
+import { AUTH_ENABLED } from '../lib/features.js';
 
 const tournaments = [
   {
@@ -295,7 +296,11 @@ export default function TournamentsPage() {
               </div>
               <div className="tournament-signup">
                 <strong>Iscrizione</strong>
-                {!user ? (
+                {!AUTH_ENABLED ? (
+                  <p className="auth-inline-notice">
+                    Le iscrizioni online sono temporaneamente sospese in attesa della privacy policy.
+                  </p>
+                ) : !user ? (
                   <Link className="primary-button" to="/account">
                     Accedi per iscriverti
                   </Link>

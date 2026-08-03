@@ -5,6 +5,7 @@ import CouponQr from '../components/CouponQr.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import { api, getCurrentUser } from '../lib/api.js';
 import { BRAND_LOGO_URL } from '../lib/brand.js';
+import { AUTH_ENABLED } from '../lib/features.js';
 
 const WIDTH = 420;
 const HEIGHT = 560;
@@ -410,7 +411,7 @@ export default function ArcadePage() {
               onReplay={startGame}
             />
           )}
-          {!currentUser && status === 'over' && (
+          {AUTH_ENABLED && !currentUser && status === 'over' && (
             <div className="score-form account-save-prompt">
               <span>Vuoi salvare punteggio, XP e coupon?</span>
               <Link className="primary-button" to="/account">
@@ -460,7 +461,9 @@ function PostGameSummary({ score, best, profile, saved, savingScore, currentUser
             ? 'Salvataggio progressi in corso.'
             : currentUser
               ? 'Il risultato viene salvato automaticamente.'
-              : 'Crea un account per salvare XP, crediti e coupon.'}
+              : AUTH_ENABLED
+                ? 'Crea un account per salvare XP, crediti e coupon.'
+                : 'Modalità ospite: il punteggio resta disponibile solo durante questa partita.'}
       </p>
       <button className="primary-button replay-button" type="button" onClick={onReplay}>
         <RotateCcw size={18} />

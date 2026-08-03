@@ -1,4 +1,5 @@
 import { sha256 } from 'js-sha256';
+import { AUTH_DISABLED_MESSAGE, AUTH_ENABLED } from './features.js';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001';
 const STATIC_MODE = import.meta.env.VITE_STATIC_MODE === 'true';
@@ -149,6 +150,7 @@ async function hashPin(email, pin) {
 }
 
 export function getCurrentUser() {
+  if (!AUTH_ENABLED) return null;
   return readJson(USER_SESSION_KEY, null);
 }
 
@@ -1343,6 +1345,17 @@ const serverApi = {
   registerTournament: staticApi.registerTournament
 };
 
-export const api = STATIC_MODE ? staticApi : SUPABASE_MODE ? supabaseApi : serverApi;
+const activeApi = STATIC_MODE ? staticApi : SUPABASE_MODE ? supabaseApi : serverApi;
+const disabledAuthAction = async () => {
+  throw new Error(AUTH_DISABLED_MESSAGE);
+};
+
+export const api = AUTH_ENABLED
+  ? activeApi
+  : {
+      ...activeApi,
+      registerUser: disabledAuthAction,
+      loginUser: disabledAuthAction
+    };
 export const isStaticMode = STATIC_MODE;
 export const isSupabaseMode = SUPABASE_MODE;

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { BadgePercent, LogOut, Medal, Trophy, UserPlus } from 'lucide-react';
+import { BadgePercent, LogOut, Medal, ShieldCheck, Trophy, UserPlus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import CouponQr from '../components/CouponQr.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import { api, getCurrentUser, logoutCurrentUser } from '../lib/api.js';
+import { AUTH_DISABLED_MESSAGE, AUTH_ENABLED } from '../lib/features.js';
 
 export default function AccountPage() {
   const [mode, setMode] = useState('login');
@@ -37,6 +38,28 @@ export default function AccountPage() {
 
   function updateField(field, value) {
     setForm((current) => ({ ...current, [field]: value }));
+  }
+
+  if (!AUTH_ENABLED) {
+    return (
+      <div className="page narrow-page">
+        <section className="auth-card account-auth-card auth-disabled-card">
+          <span className="auth-disabled-icon">
+            <ShieldCheck size={30} />
+          </span>
+          <SectionTitle kicker="Account in pausa" title="Login e registrazione non disponibili">
+            {AUTH_DISABLED_MESSAGE}
+          </SectionTitle>
+          <p>
+            La funzione è già pronta e verrà riattivata quando saranno disponibili le informazioni
+            sul trattamento dei dati personali.
+          </p>
+          <Link className="secondary-button" to="/">
+            Torna alla home
+          </Link>
+        </section>
+      </div>
+    );
   }
 
   if (!user) {
