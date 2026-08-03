@@ -15,6 +15,18 @@ const ARCADE_MISSIONS_KEY = 'eventi-forette-static-missions';
 const ARCADE_COUPONS_KEY = 'eventi-forette-static-coupons';
 const USER_SESSION_KEY = 'eventi-forette-user-session';
 const TOURNAMENT_REGISTRATIONS_KEY = 'eventi-forette-static-tournament-registrations';
+const DEMO_EVENT_TITLES = new Set([
+  'Aperitivo in piazza',
+  'Torneo arcade e giochi',
+  'Laboratorio creativo famiglie',
+  'Aperitivo al tramonto',
+  'Serata giochi e arcade',
+  'Laboratorio creativo bambini',
+  'Cinema sotto le stelle',
+  'Colazione dei volontari',
+  'Cena di quartiere',
+  'Passeggiata al mattino'
+]);
 
 async function request(path, options = {}) {
   const response = await fetch(`${API_BASE_URL}${path}`, {
@@ -371,52 +383,16 @@ function validateStaticScore(userId, score, durationMs, runId) {
 }
 
 function initialEvents() {
-  return [
-    {
-      id: 1,
-      title: 'Aperitivo in piazza',
-      description:
-        'Musica, tavoli condivisi e un aperitivo informale per ritrovarsi nel cuore di Forette.',
-      date: isoDate(6),
-      time: '19:00',
-      location: 'Piazza centrale, Forette',
-      image:
-        'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1200&q=80',
-      participants: 28,
-      category: 'Sociale'
-    },
-    {
-      id: 2,
-      title: 'Torneo arcade e giochi',
-      description:
-        'Una serata per ragazzi e famiglie con sfide arcade, giochi da tavolo e classifica finale.',
-      date: isoDate(13),
-      time: '20:30',
-      location: 'Sala civica di Forette',
-      image:
-        'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80',
-      participants: 41,
-      category: 'Giovani'
-    },
-    {
-      id: 3,
-      title: 'Laboratorio creativo famiglie',
-      description:
-        'Attivita manuali, colori e piccoli progetti creativi per bambini, genitori e nonni.',
-      date: isoDate(20),
-      time: '16:00',
-      location: 'Parco comunale',
-      image:
-        'https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=80',
-      participants: 17,
-      category: 'Famiglie'
-    }
-  ];
+  return [];
 }
 
 function getStoredEvents() {
   const events = readJson(EVENTS_KEY, null);
-  if (events) return events;
+  if (events) {
+    const cleanedEvents = events.filter((event) => !DEMO_EVENT_TITLES.has(event.title));
+    if (cleanedEvents.length !== events.length) writeJson(EVENTS_KEY, cleanedEvents);
+    return cleanedEvents;
+  }
   const seeded = initialEvents();
   writeJson(EVENTS_KEY, seeded);
   return seeded;

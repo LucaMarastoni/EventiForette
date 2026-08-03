@@ -459,5 +459,5 @@ app.post('/api/leaderboard', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Eventi Forette API attiva su http://localhost:${PORT}`);
+  console.log(`Associazione 369 API attiva su http://localhost:${PORT}`);
 });

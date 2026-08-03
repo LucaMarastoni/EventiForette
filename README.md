@@ -1,6 +1,6 @@
-# Eventi Forette
+# Associazione 369
 
-Sito completo per promuovere eventi sociali, feste, attivita locali e un mini arcade per Forette, Verona.
+Sito ufficiale di Associazione 369 per promuovere eventi, tornei, attività locali e un mini arcade.
 
 ## Stack
 
@@ -25,7 +25,7 @@ Per avviare solo il backend:
 npm start
 ```
 
-Il file `data.sqlite` viene creato automaticamente al primo avvio e contiene eventi demo iniziali.
+Il file `data.sqlite` viene creato automaticamente al primo avvio. Gli eventi vengono inseriti dall'area admin.
 
 ## Demo statica per GitHub Pages
 
@@ -38,7 +38,7 @@ npm run build:pages
 Questa modalita:
 
 - non chiama Express o SQLite
-- usa dati demo iniziali nel browser
+- parte con un calendario vuoto e salva nel browser gli eventi creati
 - salva eventi, presenze e classifica in `localStorage`
 - usa routing hash, quindi funziona su GitHub Pages anche ricaricando le pagine
 

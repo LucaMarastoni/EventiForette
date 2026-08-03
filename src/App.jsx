@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { CalendarDays, Gamepad2, Home, Shield, Trophy, UserCircle } from 'lucide-react';
 import { getCurrentUser, isAdminUser } from './lib/api.js';
+import { BRAND_LOGO_URL, BRAND_NAME } from './lib/brand.js';
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,9 +33,9 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className={`site-header ${menuOpen ? 'menu-is-open' : ''}`}>
-        <NavLink to="/" className="brand" aria-label="Eventi Forette home">
-          <span className="brand-mark">EF</span>
-          <span>Eventi Forette</span>
+        <NavLink to="/" className="brand" aria-label={`${BRAND_NAME} home`}>
+          <img className="brand-logo" src={BRAND_LOGO_URL} alt="" />
+          <span>{BRAND_NAME}</span>
         </NavLink>
         <button
           className="menu-toggle"
@@ -90,8 +91,11 @@ export default function App() {
         <Outlet />
       </main>
       <footer className="site-footer">
-        <strong>Eventi Forette</strong>
-        <span>Feste, iniziative e socialita locale a Forette, Verona.</span>
+        <img src={BRAND_LOGO_URL} alt="" />
+        <div>
+          <strong>{BRAND_NAME}</strong>
+          <span>Eventi, sport e socialità per il territorio.</span>
+        </div>
       </footer>
     </div>
   );

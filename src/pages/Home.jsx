@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle.jsx';
 import { api } from '../lib/api.js';
+import { BRAND_LOGO_URL } from '../lib/brand.js';
 import { dayNumber, monthShort } from '../lib/date.js';
 
 export default function Home() {
@@ -25,10 +26,10 @@ export default function Home() {
         <div className="hero-content">
           <div className="hero-badge">
             <Sparkles size={18} />
-            Forette si incontra
+            Associazione 369
           </div>
-          <h1>Vivi Forette. Partecipa. Divertiti.</h1>
-          <p>Scopri eventi, feste e attivita della comunita.</p>
+          <h1>Idee che uniscono. Esperienze che restano.</h1>
+          <p>Scopri eventi, tornei e iniziative nate per vivere il territorio insieme.</p>
           <div className="hero-actions">
             <Link className="primary-button" to="/calendario">
               <CalendarDays size={20} />
@@ -41,23 +42,35 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-panel" aria-label="Anteprima prossimi eventi">
+          <img className="hero-logo-watermark" src={BRAND_LOGO_URL} alt="" />
           <div className="floating-ticket">
             <strong>Prossimi eventi</strong>
-            <span>{events.length || 3} appuntamenti in arrivo</span>
+            <span>
+              {events.length > 0
+                ? `${events.length} ${events.length === 1 ? 'appuntamento' : 'appuntamenti'} in evidenza`
+                : 'Nuove date in arrivo'}
+            </span>
           </div>
-          <div className="hero-calendar">
-            {events.map((event) => (
-              <div key={event.id} className="mini-event">
-                <span>{event.date.slice(8, 10)}</span>
-                <div>
-                  <strong>{event.title}</strong>
-                  <small>
-                    {event.time} · {event.location}
-                  </small>
+          {events.length > 0 ? (
+            <div className="hero-calendar">
+              {events.map((event) => (
+                <div key={event.id} className="mini-event">
+                  <span>{event.date.slice(8, 10)}</span>
+                  <div>
+                    <strong>{event.title}</strong>
+                    <small>
+                      {event.time} · {event.location}
+                    </small>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="hero-empty-calendar">
+              <strong>Il prossimo incontro parte da qui.</strong>
+              <span>Stiamo preparando il calendario di Associazione 369.</span>
+            </div>
+          )}
         </div>
       </section>
 
@@ -73,39 +86,50 @@ export default function Home() {
 
       <section className="content-section">
         <SectionTitle kicker="In evidenza" title="Prossimi appuntamenti">
-          Tre occasioni per uscire, incontrarsi e vivere il paese.
+          Le prossime occasioni per incontrarsi, partecipare e stare insieme.
         </SectionTitle>
-        <div className="featured-event-list">
-          {events.map((event, index) => (
-            <Link key={event.id} className={`featured-event featured-tone-${index + 1}`} to="/calendario">
-              <span className="featured-date">
-                <strong>{dayNumber(event.date)}</strong>
-                {monthShort(event.date)}
-              </span>
-              <span className="featured-copy">
-                <strong>{event.title}</strong>
-                <small>
-                  <CalendarDays size={14} />
-                  {event.time}
-                </small>
-                <small>
-                  <MapPin size={14} />
-                  {event.location}
-                </small>
-              </span>
-              <span className="featured-arrow">
-                <ArrowRight size={17} />
-              </span>
-            </Link>
-          ))}
-        </div>
+        {events.length > 0 ? (
+          <div className="featured-event-list">
+            {events.map((event, index) => (
+              <Link key={event.id} className={`featured-event featured-tone-${index + 1}`} to="/calendario">
+                <span className="featured-date">
+                  <strong>{dayNumber(event.date)}</strong>
+                  {monthShort(event.date)}
+                </span>
+                <span className="featured-copy">
+                  <strong>{event.title}</strong>
+                  <small>
+                    <CalendarDays size={14} />
+                    {event.time}
+                  </small>
+                  <small>
+                    <MapPin size={14} />
+                    {event.location}
+                  </small>
+                </span>
+                <span className="featured-arrow">
+                  <ArrowRight size={17} />
+                </span>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <Link className="events-empty-card" to="/calendario">
+            <span><CalendarDays size={22} /></span>
+            <div>
+              <strong>Calendario in aggiornamento</strong>
+              <small>I nuovi eventi verranno pubblicati qui.</small>
+            </div>
+            <ArrowRight size={20} />
+          </Link>
+        )}
       </section>
 
       <section className="split-section">
         <div>
-          <SectionTitle kicker="Community" title="Cos'è Eventi Forette">
-            Una bacheca digitale semplice per trovare cosa succede in paese, proporre momenti di
-            ritrovo e rendere piu visibili le iniziative locali.
+          <SectionTitle kicker="Community" title="Cos'è Associazione 369">
+            Un punto di incontro per trasformare idee, passioni e occasioni di socialità in
+            esperienze aperte a tutto il territorio.
           </SectionTitle>
           <div className="feature-list">
             <div>

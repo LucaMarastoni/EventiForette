@@ -107,15 +107,14 @@ button:disabled {
   z-index: 45;
 }
 
-.brand-mark {
-  display: grid;
+.brand-logo {
+  display: block;
   width: 42px;
   height: 42px;
-  place-items: center;
   border-radius: 13px;
-  color: var(--ink);
-  background: linear-gradient(135deg, var(--yellow), #fff3a8);
-  box-shadow: none;
+  object-fit: cover;
+  background: #ffffff;
+  box-shadow: 0 5px 16px rgba(21, 50, 74, 0.11);
 }
 
 .main-nav {
@@ -483,6 +482,19 @@ button:disabled {
     #8edcff;
 }
 
+.hero-logo-watermark {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 118px;
+  height: 118px;
+  border-radius: 26px;
+  object-fit: cover;
+  opacity: 0.94;
+  filter: drop-shadow(0 18px 22px rgba(7, 27, 39, 0.16));
+  transform: rotate(4deg);
+}
+
 .hero-panel::after {
   content: "";
   position: absolute;
@@ -519,6 +531,32 @@ button:disabled {
   display: grid;
   gap: 14px;
   margin-top: 76px;
+}
+
+.hero-empty-calendar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  min-height: 265px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 24px;
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(10, 32, 48, 0.02), rgba(10, 32, 48, 0.38));
+}
+
+.hero-empty-calendar strong {
+  max-width: 12ch;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1;
+}
+
+.hero-empty-calendar span {
+  max-width: 30ch;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.45;
 }
 
 .mini-event,
@@ -601,6 +639,39 @@ button:disabled {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-top: 24px;
+}
+
+.events-empty-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  max-width: 620px;
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid rgba(37, 174, 234, 0.14);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow);
+}
+
+.events-empty-card > span {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 16px;
+  color: var(--blue-dark);
+  background: var(--soft);
+}
+
+.events-empty-card div {
+  display: grid;
+  gap: 5px;
+}
+
+.events-empty-card small {
+  color: var(--muted);
 }
 
 .featured-event {
@@ -1352,13 +1423,13 @@ label {
   width: min(100%, calc(min(72dvh, 560px) * 0.75), 420px);
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border: 10px solid rgba(255, 255, 255, 0.9);
-  border-radius: 28px;
+  border: 8px solid #080a11;
+  border-radius: 30px;
   box-shadow:
-    0 24px 54px rgba(17, 125, 171, 0.2),
-    0 0 0 1px rgba(255, 255, 255, 0.72),
-    0 0 36px rgba(37, 174, 234, 0.14);
-  background: #8edcff;
+    0 28px 64px rgba(3, 8, 20, 0.28),
+    0 0 0 1px rgba(95, 243, 255, 0.16),
+    0 0 40px rgba(95, 243, 255, 0.13);
+  background: #050611;
   transform: translateZ(0);
   transition:
     transform 160ms ease,
@@ -1372,10 +1443,10 @@ label {
 .game-wrap::after {
   content: "";
   position: absolute;
-  inset: 10px;
+  inset: 5px;
   z-index: 2;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  border-radius: 18px;
+  border: 1px solid rgba(95, 243, 255, 0.2);
+  border-radius: 21px;
   pointer-events: none;
 }
 
@@ -1400,15 +1471,16 @@ label {
   padding: 28px;
   text-align: center;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(238, 249, 255, 0.9)),
-    rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(7px) saturate(1.12);
+    radial-gradient(circle at 72% 18%, rgba(255, 212, 71, 0.14), transparent 32%),
+    linear-gradient(180deg, rgba(5, 6, 17, 0.74), rgba(7, 12, 29, 0.9));
+  color: #ffffff;
+  backdrop-filter: blur(8px) saturate(1.16);
 }
 
 .game-overlay-over {
   background:
-    linear-gradient(180deg, rgba(255, 244, 208, 0.82), rgba(255, 255, 255, 0.92)),
-    rgba(255, 255, 255, 0.9);
+    radial-gradient(circle at 50% 22%, rgba(255, 212, 71, 0.22), transparent 32%),
+    linear-gradient(180deg, rgba(9, 9, 18, 0.78), rgba(8, 14, 31, 0.94));
 }
 
 .game-overlay h3 {
@@ -1420,7 +1492,8 @@ label {
 .game-overlay p {
   max-width: 250px;
   margin: 0 auto;
-  color: var(--muted);
+  color: rgba(224, 241, 251, 0.76);
+  line-height: 1.5;
 }
 
 .arcade-chip {
@@ -1430,9 +1503,9 @@ label {
   min-height: 32px;
   padding: 6px 12px;
   border-radius: 999px;
-  color: var(--blue-dark);
-  background: #ffffff;
-  border: 1px solid rgba(37, 174, 234, 0.2);
+  color: var(--yellow);
+  background: rgba(5, 8, 22, 0.78);
+  border: 1px solid rgba(255, 212, 71, 0.4);
   font-size: 0.82rem;
   font-weight: 900;
 }
@@ -1443,14 +1516,15 @@ label {
   height: 9px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(17, 125, 171, 0.14);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .overlay-meter span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--yellow), var(--blue));
+  background: linear-gradient(90deg, #5ff3ff, var(--yellow));
+  box-shadow: 0 0 14px rgba(95, 243, 255, 0.38);
   transition: width 220ms ease;
 }
 
@@ -1460,16 +1534,20 @@ label {
   min-width: 150px;
   padding: 14px 18px;
   border-radius: 18px;
-  background: #ffffff;
-  box-shadow: var(--shadow);
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 212, 71, 0.13), transparent 32%),
+    linear-gradient(145deg, #080b18, #151c35);
+  border: 1px solid rgba(95, 243, 255, 0.2);
+  box-shadow: 0 18px 38px rgba(3, 8, 20, 0.16);
 }
 
 .score-box span {
-  color: var(--muted);
+  color: rgba(224, 241, 251, 0.72);
 }
 
 .score-box small {
-  color: var(--blue-dark);
+  color: #5ff3ff;
   font-weight: 900;
 }
 
@@ -1931,6 +2009,7 @@ label {
 
 .site-footer {
   display: flex;
+  align-items: center;
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
@@ -1938,6 +2017,22 @@ label {
   color: var(--muted);
   border-top: 1px solid var(--line);
   background: #ffffff;
+}
+
+.site-footer img {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.site-footer div {
+  display: grid;
+  gap: 3px;
+}
+
+.site-footer strong {
+  color: var(--ink);
 }
 
 @keyframes rise {
@@ -2127,11 +2222,10 @@ label {
     min-width: 0;
   }
 
-  .brand-mark {
+  .brand-logo {
     width: 34px;
     height: 34px;
     border-radius: 11px;
-    font-size: 0.82rem;
   }
 
   .site-header {
