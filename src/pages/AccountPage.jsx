@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BadgePercent, LogOut, Medal, ShieldCheck, Trophy, UserPlus } from 'lucide-react';
+import { BadgePercent, LogOut, ShieldCheck, Trophy, UserPlus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import CouponQr from '../components/CouponQr.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
@@ -111,13 +111,12 @@ export default function AccountPage() {
   }
 
   const activeCoupons = profile?.coupons?.filter((coupon) => coupon.status === 'unused') || [];
-  const bestScore = profile ? null : null;
 
   return (
     <div className="page">
       <section className="page-heading account-heading">
         <SectionTitle kicker="Account" title={user.displayName}>
-          Profilo, coupon, progressi arcade e iscrizioni.
+          Profilo, coupon e iscrizioni.
         </SectionTitle>
         <button
           className="secondary-button"
@@ -133,24 +132,6 @@ export default function AccountPage() {
       </section>
 
       <section className="account-grid">
-        <article className="account-panel">
-          <div className="leaderboard-title">
-            <Medal size={22} />
-            <div>
-              <h3>Arcade</h3>
-              <span>{profile?.user?.level?.name || 'Bronzo'} · {profile?.user?.xp || 0} XP</span>
-            </div>
-          </div>
-          <div className="account-stats">
-            <span>{profile?.user?.arcadeCredit || 0} crediti</span>
-            <span>{activeCoupons.length} coupon attivi</span>
-            <span>{bestScore || 'Classifica settimanale'}</span>
-          </div>
-          <Link className="primary-button" to="/arcade">
-            Gioca arcade
-          </Link>
-        </article>
-
         <article className="account-panel">
           <div className="leaderboard-title">
             <BadgePercent size={22} />

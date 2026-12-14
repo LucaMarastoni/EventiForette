@@ -1,0 +1,117 @@
+:root { font-family: 'DM Sans Variable', sans-serif; }
+.app-shell { --header: 72px; background: white; }
+.app-shell .site-header {
+  background: white;
+  height: var(--header);
+  color: #141816;
+  border-bottom: 1px solid #eee;
+}
+.app-shell .brand { font-size: 1.4rem; letter-spacing: -.055em; font-weight: 720; gap: 6px; }
+.app-shell .brand-logo { box-shadow: none; }
+.app-shell .main-nav { background: white; }
+.app-shell .main-nav a {
+  color: #141816;
+  background: none;
+  border: none;
+  font-weight: 550;
+}
+.app-shell .main-nav a:is(.active,:hover), .site-footer a, .privacy369 a, .notice369 a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.forette, .privacy369, .notice369, .app-shell .site-footer { color: #191c1b; }
+.forette section { scroll-margin-top: var(--header); }
+.forette h1, .forette h2, .privacy369 h1, .privacy369 h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2.4rem,5vw,5rem);
+  font-weight: 550;
+  line-height: 1.06;
+  letter-spacing: -.055em;
+}
+.forette a { display: inline-flex; align-items: center; gap: 12px; font-weight: 550; }
+.forette a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.cover369 {
+  position: relative;
+  isolation: isolate;
+  height: calc(100svh - var(--header));
+  min-height: 390px;
+  padding: 5vw;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  color: white;
+  background: #282520;
+}
+.cover369 img, .cover369::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  z-index: -1;
+}
+.cover369::after { content: ''; background: linear-gradient(transparent 43%, #000c); }
+.cover369 h1 { font-size: clamp(4rem,10vw,11rem); margin-left: -.05em; }
+.cover369 span { font-size: 1.2rem; }
+.cover369 a { border-bottom: 1px solid; padding-bottom: 7px; }
+.agenda369, .story369 { margin: auto; width: min(90%,1320px); padding: clamp(45px,7vw,110px) 0; }
+.agenda369 header, .notice369 div { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.agenda369 header { padding-bottom: 30px; border-bottom: 1px solid; margin-bottom: 20px; }
+.agenda369 div { font-size: 1.15rem; }
+.agenda369 a[href*="evento="] {
+  display: grid;
+  grid-template-columns: 20% 1fr 30% auto;
+  padding: 22px 0;
+  border-bottom: 1px solid #ddd;
+  overflow-wrap: anywhere;
+}
+.story369 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8vw;
+  border-top: 1px solid #ccc;
+}
+.story369 img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 70%; }
+.story369 p { font-size: clamp(1.1rem,1.55vw,1.4rem); line-height: 1.55; }
+.contact369 a { font-size: 1.2rem; border-bottom: 1px solid; padding-bottom: 5px; }
+.site-footer a { margin-left: 2vw; }
+.privacy369 { width: min(90%,760px); margin: 55px auto; font-size: 1.13rem; line-height: 1.65; }
+.privacy369 h2 { font-size: 1.8rem; letter-spacing: -.03em; margin-top: 2em; }
+.privacy369 h1 { margin-top: 32px; }
+.notice369 {
+  position: fixed;
+  z-index: 110;
+  right: 18px;
+  bottom: max(18px,env(safe-area-inset-bottom));
+  width: min(390px,calc(100% - 36px));
+  background: white;
+  border: 1px solid #ddd;
+  padding: 21px;
+  line-height: 1.4;
+  box-shadow: 0 4px 30px #0002;
+  max-height: 75dvh;
+  overflow: auto;
+}
+.notice369 p { margin: 8px 0 16px; }
+.notice369 button { background: #181b19; color: white; border: 0; padding: 11px 22px; }
+@media(max-width:900px) {
+  .app-shell { --header: calc(58px + env(safe-area-inset-top)); }
+  .app-shell .brand { font-size: 1.2rem; }
+  .app-shell .main-nav { height: calc(100dvh - var(--header)); overflow: auto; }
+}
+@media(max-width:700px) {
+  .cover369 { flex-direction: column; align-items: start; justify-content: end; gap: 26px; padding-bottom: 36px; }
+  .story369 { grid-template-columns: 100%; }
+  .story369 img { order: 1; }
+  .agenda369 a[href*="evento="] { grid-template-columns: 1fr auto; gap: 6px; }
+  .agenda369 div svg { grid-area: 1 / 2 / 4 / 3; }
+}
+.agenda369 b { display: flex; align-items: center; gap: 16px; }
+.agenda369 b img { width: 76px; }
+.schedule369 div { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid #ddd; }
+.schedule369 dt { font-weight: 700; }
+.schedule369 dd { margin: 0; }
+.schedule369 + a { text-decoration: underline; }

@@ -1,11 +1,15 @@
+import { getPublicEvents } from '../lib/events.js';
+import { useSearchParams } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
-import { CalendarCheck, Search, X } from 'lucide-react';
+import { Search } from 'lucide-react';
 import EventCard from '../components/EventCard.jsx';
-import SectionTitle from '../components/SectionTitle.jsx';
+import './programme.css';
 import { api } from '../lib/api.js';
 import { dayNumber, monthShort } from '../lib/date.js';
 
 export default function CalendarPage() {
+  const [params] = useSearchParams();
+  const requestedId = params.get("evento");
   const [events, setEvents] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [query, setQuery] = useState('');
@@ -17,14 +21,14 @@ export default function CalendarPage() {
     }
   });
   const [error, setError] = useState('');
-  const [detailOpen, setDetailOpen] = useState(false);
 
   useEffect(() => {
-    api.getEvents().then((data) => {
+    getPublicEvents().then((data) => {
       setEvents(data);
-      setSelectedId(data[0]?.id || null);
-    });
-  }, []);
+      const requested = data.find(event => String(event.id) === requestedId);
+      setSelectedId(requested?.id ?? data[0]?.id ?? null);
+    }).catch(() => setError("Impossibile caricare il calendario."));
+  }, [requestedId]);
 
   const filteredEvents = useMemo(() => {
     const normalized = query.toLowerCase();
@@ -36,12 +40,7 @@ export default function CalendarPage() {
     );
   }, [events, query]);
 
-  const selectedEvent = events.find((event) => event.id === selectedId) || filteredEvents[0];
-
-  useEffect(() => {
-    document.body.classList.toggle('drawer-open', detailOpen);
-    return () => document.body.classList.remove('drawer-open');
-  }, [detailOpen]);
+  const selectedEvent = filteredEvents.find((event) => event.id === selectedId) || filteredEvents[0];
 
   async function handleAttend(event) {
     if (attended.includes(event.id)) return;
@@ -58,80 +57,32 @@ export default function CalendarPage() {
   }
 
   return (
-    <div className="page">
-      <section className="page-heading">
-        <SectionTitle kicker="Calendario" title="Eventi in programma">
-          Clicca un appuntamento, leggi i dettagli e segnala la tua presenza.
-        </SectionTitle>
-        <div className="search-box">
-          <Search size={18} />
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Cerca per titolo, luogo o categoria"
-          />
-        </div>
-      </section>
-
-      {error && <p className="alert">{error}</p>}
-
-      <section className="calendar-layout">
-        <div className="calendar-list">
-          {filteredEvents.map((event) => (
-            <button
-              key={event.id}
-              className={`calendar-row ${selectedEvent?.id === event.id ? 'active' : ''}`}
-              onClick={() => {
-                setSelectedId(event.id);
-                setDetailOpen(true);
-              }}
-            >
-              <span className="date-pill">
-                <strong>{dayNumber(event.date)}</strong>
-                {monthShort(event.date)}
-              </span>
-              <span>
-                <strong>{event.title}</strong>
-                <small>
-                  {event.time} · {event.location}
-                </small>
-              </span>
-              <span className="details-chip">Dettagli</span>
-              <CalendarCheck size={20} />
+    <div className="programme">
+      <header className="programme-heading">
+        <h1>Calendario</h1>
+        <label className="programme-search">
+          <Search size={20} />
+          <input type="search" aria-label="Cerca eventi" value={query}
+            onChange={event => setQuery(event.target.value)} placeholder="Cerca eventi o luoghi" />
+        </label>
+      </header>
+      {error && <p role="alert">{error}</p>}
+      {filteredEvents.length > 1 && (
+        <div className="programme-list">
+          {filteredEvents.map(event => (
+            <button type="button" key={event.id} aria-pressed={selectedEvent?.id === event.id}
+              onClick={() => setSelectedId(event.id)}>
+              <time dateTime={event.date}>{dayNumber(event.date)} {monthShort(event.date)}</time>
+              <strong>{event.title}</strong>
+              <span>{event.time} · {event.location}</span>
             </button>
           ))}
         </div>
-        <div className="calendar-detail">
-          {selectedEvent ? (
-            <EventCard
-              event={selectedEvent}
-              onAttend={handleAttend}
-              disabledAttend={attended.includes(selectedEvent.id)}
-            />
-          ) : (
-            <div className="empty-state">Nessun evento trovato.</div>
-          )}
-        </div>
-      </section>
-
-      <div
-        className={`event-drawer-backdrop ${detailOpen ? 'open' : ''}`}
-        onClick={() => setDetailOpen(false)}
-        aria-hidden="true"
-      />
-      <section className={`event-drawer ${detailOpen ? 'open' : ''}`} aria-label="Dettaglio evento">
-        <div className="drawer-handle" />
-        <button className="drawer-close" type="button" onClick={() => setDetailOpen(false)} aria-label="Chiudi dettaglio">
-          <X size={22} />
-        </button>
-        {selectedEvent && (
-          <EventCard
-            event={selectedEvent}
-            onAttend={handleAttend}
-            disabledAttend={attended.includes(selectedEvent.id)}
-          />
-        )}
-      </section>
+      )}
+      {selectedEvent ? (
+        <EventCard event={selectedEvent} onAttend={handleAttend}
+          disabledAttend={attended.includes(selectedEvent.id)} />
+      ) : <p role="status">Nessun evento trovato.</p>}
     </div>
   );
 }

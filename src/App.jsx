@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { CalendarDays, Gamepad2, Home, Shield, Trophy, UserCircle } from 'lucide-react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Shield, UserCircle } from 'lucide-react';
 import { getCurrentUser, isAdminUser } from './lib/api.js';
 import { BRAND_LOGO_URL, BRAND_NAME } from './lib/brand.js';
 import { AUTH_ENABLED } from './lib/features.js';
+
+import CookieNotice from './components/CookieNotice.jsx';
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -12,7 +14,10 @@ export default function App() {
 
   useEffect(() => {
     setMenuOpen(false);
-  }, [location.pathname]);
+    const section = document.getElementById(location.hash.slice(1));
+    if (section) section.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.key]);
 
   useEffect(() => {
     document.body.classList.toggle('nav-open', menuOpen);
@@ -36,7 +41,7 @@ export default function App() {
       <header className={`site-header ${menuOpen ? 'menu-is-open' : ''}`}>
         <NavLink to="/" className="brand" aria-label={`${BRAND_NAME} home`}>
           <img className="brand-logo" src={BRAND_LOGO_URL} alt="" />
-          <span>{BRAND_NAME}</span>
+          <span>associazione369</span>
         </NavLink>
         <button
           className="menu-toggle"
@@ -60,26 +65,19 @@ export default function App() {
             if (event.target.closest('a')) setMenuOpen(false);
           }}
         >
-          <NavLink to="/">
-            <Home size={18} />
-            Home
-          </NavLink>
+
           <NavLink to="/calendario">
-            <CalendarDays size={18} />
             Calendario
           </NavLink>
           <NavLink to="/tornei">
-            <Trophy size={18} />
             Tornei
           </NavLink>
-          <NavLink to="/arcade">
-            <Gamepad2 size={18} />
-            Arcade
-          </NavLink>
-          <NavLink to="/account">
+          <Link to="/#chi-siamo">Chi siamo</Link>
+          <Link to="/#contatti">Contatti</Link>
+          {AUTH_ENABLED && <NavLink to="/account">
             <UserCircle size={18} />
-            {AUTH_ENABLED ? (user ? user.displayName : 'Accedi') : 'Account in pausa'}
-          </NavLink>
+            {user ? user.displayName : 'Accedi'}
+          </NavLink>}
           {isAdminUser(user) && (
             <NavLink to="/admin">
               <Shield size={18} />
@@ -95,9 +93,12 @@ export default function App() {
         <img src={BRAND_LOGO_URL} alt="" />
         <div>
           <strong>{BRAND_NAME}</strong>
-          <span>Eventi, sport e socialità per il territorio.</span>
+          <span>Forette di Vigasio · Verona</span>
         </div>
+        <Link to="/privacy">Privacy e cookie</Link>
+        {location.pathname === "/" && <a href="https://images.unsplash.com/photo-1517457373958-b7bdd4587205">Foto di copertina da Unsplash</a>}
       </footer>
+      <CookieNotice />
     </div>
   );
 }

@@ -5,10 +5,12 @@ import App from './App.jsx';
 import Home from './pages/Home.jsx';
 import CalendarPage from './pages/CalendarPage.jsx';
 import TournamentsPage from './pages/TournamentsPage.jsx';
-import ArcadePage from './pages/ArcadePage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
+import Privacy from './pages/Privacy.jsx';
+import '@fontsource-variable/dm-sans';
 import './styles.css';
+import './pages/home.css';
 
 const Router = import.meta.env.VITE_ROUTER_MODE === 'hash' ? HashRouter : BrowserRouter;
 
@@ -18,9 +20,9 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route path="/" element={<App />}>
           <Route index element={<Home />} />
+          <Route path="privacy" element={<Privacy />} />
           <Route path="calendario" element={<CalendarPage />} />
           <Route path="tornei" element={<TournamentsPage />} />
-          <Route path="arcade" element={<ArcadePage />} />
           <Route path="account" element={<AccountPage />} />
           <Route path="admin" element={<AdminPage />} />
         </Route>

@@ -1,18 +1,9 @@
-import {
-  CalendarDays,
-  ChevronRight,
-  Clock,
-  Info,
-  MapPin,
-  Medal,
-  Trophy,
-  Users,
-  X,
-} from 'lucide-react';
+import { X } from 'lucide-react';
+import './programme.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import SectionTitle from '../components/SectionTitle.jsx';
-import { api, getCurrentUser } from '../lib/api.js';
+
+import { api, getCurrentUser, isStaticMode } from '../lib/api.js';
 import { AUTH_ENABLED } from '../lib/features.js';
 
 const tournaments = [
@@ -170,138 +161,65 @@ export default function TournamentsPage() {
   const isRegistered = registrations.some((registration) => registration.tournament_id === selectedTournament?.id);
 
   return (
-    <div className="page">
-      <section className="content-section tournaments-section">
-        <div className="tournaments-heading">
-          <SectionTitle kicker="Tornei" title="Sfide e classifiche">
-            Una panoramica rapida dei tornei in corso, con stato, partecipanti e tabellone.
-          </SectionTitle>
+    <div className="programme">
+      <header className="programme-heading">
+        <h1>Tornei</h1>
+        {(isStaticMode || tournamentList === tournaments) && <span>Dati di esempio</span>}
+      </header>
+      <div className="programme-list">
+        {tournamentList.map(tournament => (
+          <button key={tournament.id} type="button" aria-pressed={selectedTournament.id === tournament.id}
+            onClick={() => setSelectedId(tournament.id)}>
+            <span>{tournament.date_label || tournament.date}</span>
+            <strong>{tournament.name}</strong>
+            <span>{tournament.teams} squadre · {tournament.status}</span>
+          </button>
+        ))}
+      </div>
+      <section aria-live="polite">
+        <div className="results-heading">
+          <div>
+            <h2>{selectedTournament.name}</h2>
+            <span>In testa · {selectedTournament.leader}</span>
+          </div>
+          <button className="programme-action" type="button" onClick={() => setInfoOpen(true)}>
+            Informazioni ↗
+          </button>
         </div>
-
-        <div className="tournament-showcase">
-          <div className="tournament-list">
-            {tournamentList.map((tournament) => (
-              <button
-                key={tournament.id}
-                className={`tournament-card ${tournament.accent} ${
-                  selectedTournament.id === tournament.id ? 'active' : ''
-                }`}
-                type="button"
-                aria-pressed={selectedTournament.id === tournament.id}
-                onClick={() => {
-                  setSelectedId(tournament.id);
-                  setInfoOpen(false);
-                }}
-              >
-                <div className="tournament-card-top">
-                  <span>
-                    <Trophy size={16} />
-                    {tournament.status}
-                  </span>
-                  <strong>{tournament.date_label || tournament.date}</strong>
+        <div className="results-rounds">
+          {(selectedTournament.bracket || []).map(round => (
+            <section key={round.title}>
+              <h3>{round.title}</h3>
+              {round.matches.map(match => (
+                <div key={match.teamA} className="results-match">
+                  <div>{match.teamA}<b>{match.scoreA}</b></div>
+                  <div>{match.teamB}<b>{match.scoreB}</b></div>
                 </div>
-                <h3>{tournament.name}</h3>
-                <div className="tournament-card-meta">
-                  <span>{tournament.teams} squadre</span>
-                  <span>In testa: {tournament.leader}</span>
-                </div>
-                <ChevronRight className="tournament-open-icon" size={20} />
-              </button>
-            ))}
-          </div>
-
-          <div className="tournament-detail-stack">
-            <div className="bracket-board" aria-label={`Panoramica tabellone ${selectedTournament.name}`}>
-              <div className="bracket-board-header">
-                <div>
-                  <span>Tabellone live</span>
-                  <h3>{selectedTournament.name}</h3>
-                </div>
-                <div className="bracket-board-actions">
-                  <button className="tournament-info-button" type="button" onClick={() => setInfoOpen(true)}>
-                    <Info size={18} />
-                    Informazioni
-                  </button>
-                  <Medal size={26} />
-                </div>
-              </div>
-              <div className="bracket-rounds">
-                {(selectedTournament.bracket || []).map((round) => (
-                  <div key={round.title} className="bracket-round">
-                    <strong>{round.title}</strong>
-                    {round.matches.map((match) => (
-                      <div key={`${round.title}-${match.teamA}`} className="bracket-match">
-                        <span>
-                          {match.teamA}
-                          <b>{match.scoreA}</b>
-                        </span>
-                        <span>
-                          {match.teamB}
-                          <b>{match.scoreB}</b>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+              ))}
+            </section>
+          ))}
         </div>
       </section>
-
       {infoOpen && (
-        <div className="tournament-modal-backdrop" onClick={() => setInfoOpen(false)}>
-          <div
-            className="tournament-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="tournament-modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              className="drawer-close tournament-modal-close"
-              type="button"
-              aria-label="Chiudi informazioni torneo"
-              onClick={() => setInfoOpen(false)}
-            >
-              <X size={20} />
-            </button>
-            <div className="tournament-detail-card">
-              <div className="tournament-detail-header">
-                <span>{selectedTournament.status}</span>
-                <h3 id="tournament-modal-title">{selectedTournament.name}</h3>
-                <p>{selectedTournament.description}</p>
-              </div>
-              <div className="tournament-detail-grid">
-                <span>
-                  <CalendarDays size={17} />
-                  {selectedTournament.date_label || selectedTournament.date}
-                </span>
-                <span>
-                  <Clock size={17} />
-                  {selectedTournament.time}
-                </span>
-                <span>
-                  <MapPin size={17} />
-                  {selectedTournament.location}
-                </span>
-                <span>
-                  <Users size={17} />
-                  {selectedTournament.teams} squadre
-                </span>
-              </div>
-              <div className="tournament-format">
-                <strong>Formula</strong>
-                <span>{selectedTournament.format}</span>
-              </div>
-              <div className="tournament-signup">
-                <strong>Iscrizione</strong>
+        <dialog className="programme-dialog" ref={node => { if (node && !node.open) node.showModal(); }}
+          aria-labelledby="tournament-modal-title" onClose={() => setInfoOpen(false)}
+          onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+          <div>
+            <button type="button" aria-label="Chiudi informazioni torneo"
+              onClick={() => setInfoOpen(false)}><X /></button>
+            <span>{selectedTournament.status}</span>
+            <h2 id="tournament-modal-title">{selectedTournament.name}</h2>
+            <p>{selectedTournament.description}</p>
+            <p>{selectedTournament.date_label || selectedTournament.date} · {selectedTournament.time}
+              <br/>{selectedTournament.location}</p>
+            <p>{selectedTournament.teams} squadre · {selectedTournament.format}</p>
+            <strong>Iscrizione</strong>
                 {!AUTH_ENABLED ? (
-                  <p className="auth-inline-notice">
-                    Le iscrizioni online sono temporaneamente sospese in attesa della privacy policy.
+                  <p>
+                    Le iscrizioni online sono temporaneamente sospese.
                   </p>
                 ) : !user ? (
-                  <Link className="primary-button" to="/account">
+                  <Link className="programme-action" to="/account">
                     Accedi per iscriverti
                   </Link>
                 ) : isRegistered ? (
@@ -317,15 +235,13 @@ export default function TournamentsPage() {
                       <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows="3" />
                     </label>
                     {message && <p className={`alert ${message.includes('salvata') ? 'success' : ''}`}>{message}</p>}
-                    <button className="primary-button" type="submit">
+                    <button className="programme-action" type="submit">
                       Iscriviti
                     </button>
                   </form>
                 )}
-              </div>
-            </div>
           </div>
-        </div>
+        </dialog>
       )}
     </div>
   );
