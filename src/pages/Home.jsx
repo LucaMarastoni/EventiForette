@@ -52,14 +52,14 @@ export default function Home() {
         <img loading="lazy" src={import.meta.env.BASE_URL + 'fondatori.webp'} alt="I dodici fondatori dell’associazione a Forette" />
         <div>
           <h2>Chi siamo</h2>
-          <p>Abbiamo fondato l’Associazione TreSeiNove in dodici, a Forette di Vigasio. Organizziamo feste, tornei e incontri in parrocchia per chi vive qui, a ogni età.</p>
+          <p>Abbiamo fondato l’Associazione TreSeiNove in dodici, a Forette di Vigasio. Organizziamo feste, tornei e incontri aperti a persone di tutte le età.</p>
           <p>Una delle tradizioni a cui teniamo di più è il giro di Santa Lucia. Dal 1989, ogni dicembre, le famiglie si ritrovano lungo le vie del paese per aspettare il suo passaggio.</p>
         </div>
       </section>
       <section className="story369 contact369" id="contatti">
         <div>
           <h2>Contatti</h2>
-          <p>Per informazioni su un evento, per proporre un’attività o per dare una mano in parrocchia, scrivici su Instagram.</p>
+          <p>Vuoi saperne di più su un evento, proporre un’attività o dare una mano? Scrivici su Instagram.</p>
           <a href={INSTAGRAM}><Instagram size={21}/> @associazione.369</a>
           <p>Associazione TreSeiNove APS<br/>Forette di Vigasio (VR)</p>
         </div>
