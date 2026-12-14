@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <div className="forette">
       <section className="cover369">
-        <img fetchPriority="high" src={import.meta.env.BASE_URL + 'festa.webp'} alt="Persone riunite per una festa all’aperto sotto le luminarie" />
+        <img fetchPriority="high" src={import.meta.env.BASE_URL + 'natale.webp'} alt="Albero di Natale con decorazioni dorate e luci calde" />
         <div>
           <h1>Forette</h1>
           <span>Associazione TreSeiNove APS</span>

@@ -96,7 +96,7 @@ export default function App() {
           <span>Forette di Vigasio · Verona</span>
         </div>
         <Link to="/privacy">Privacy e cookie</Link>
-        {location.pathname === "/" && <a href="https://images.unsplash.com/photo-1517457373958-b7bdd4587205">Foto di copertina da Unsplash</a>}
+        {location.pathname === "/" && <a href="https://images.unsplash.com/photo-1482517967863-00e15c9b44be">Foto di copertina da Unsplash</a>}
       </footer>
       <CookieNotice />
     </div>
