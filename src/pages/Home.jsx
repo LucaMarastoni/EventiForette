@@ -59,9 +59,13 @@ export default function Home() {
       <section className="story369 contact369" id="contatti">
         <div>
           <h2>Contatti</h2>
-          <p>Vuoi saperne di più su un evento, proporre un’attività o dare una mano? Scrivici su Instagram.</p>
+          <p>Vuoi saperne di più su un evento, proporre un’attività o dare una mano? Scrivici o chiamaci.</p>
           <a href={INSTAGRAM}><Instagram size={21}/> @associazione.369</a>
-          <p>Associazione TreSeiNove APS<br/>Forette di Vigasio (VR)</p>
+          <p>Associazione TreSeiNove APS<br/>Via J.F. Kennedy 18, 37068 Vigasio (VR)<br/>C.F. 93327730235</p>
+          <address>
+            <a href="mailto:eventi@associazione369.it">eventi@associazione369.it</a>
+            <a href="tel:+393404214184">340 421 4184</a>
+          </address>
         </div>
         <img loading="lazy" src={import.meta.env.BASE_URL + 'banchetto.webp'} alt="Volontari dell’associazione al banchetto" />
       </section>

@@ -115,3 +115,4 @@
 .schedule369 dt { font-weight: 700; }
 .schedule369 dd { margin: 0; }
 .schedule369 + a { text-decoration: underline; }
+.contact369 address { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font-style: normal; }
