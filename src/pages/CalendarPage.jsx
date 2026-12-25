@@ -74,7 +74,7 @@ export default function CalendarPage() {
               onClick={() => setSelectedId(event.id)}>
               <time dateTime={event.date}>{dayNumber(event.date)} {monthShort(event.date)}</time>
               <strong>{event.title}</strong>
-              <span>{event.time} · {event.location}</span>
+              <span>{event.timeLabel || event.time} · {event.location}</span>
             </button>
           ))}
         </div>

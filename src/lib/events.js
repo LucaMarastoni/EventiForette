@@ -20,11 +20,49 @@ const christmas = {
   ],
 };
 
+const localEvents = [
+  christmas,
+  {
+    id: 'santa-lucia-2026',
+    title: 'Giro di Santa Lucia',
+    date: '2026-12-12',
+    time: '17:30',
+    location: 'Vie di Forette di Vigasio',
+    category: 'Famiglie',
+    image: import.meta.env.BASE_URL + 'santa-lucia-2026.jpg',
+    source: 'https://www.instagram.com/p/Dg5DbktoNYV/',
+    description: 'Santa Lucia e il suo asinello hanno percorso le vie di Forette, dove le famiglie li aspettano ogni dicembre dal 1989. Grazie ai castaldi, alle associazioni, ai volontari e a chi ci ha accolto lungo il percorso con rinfreschi e bevande calde.',
+  },
+  {
+    id: 'vigilia-2026',
+    title: 'Brindisi della Vigilia di Natale',
+    date: '2026-12-24',
+    time: '',
+    timeLabel: 'Dopo la Messa di mezzanotte',
+    location: 'Piazzale della chiesa, Forette di Vigasio',
+    category: 'Comunità',
+    image: import.meta.env.BASE_URL + 'vigilia-2026.jpg',
+    source: 'https://www.instagram.com/p/DhLgHAMoH7l/',
+    description: 'Dopo la Messa di mezzanotte ci siamo ritrovati sul piazzale della chiesa per il rinfresco di Natale. Tra una fetta di pandoro e una tazza di tè caldo, abbiamo brindato e ci siamo scambiati gli auguri. Grazie alla Farmacia Forette per il sostegno.',
+  },
+];
+
 export async function getPublicEvents() {
-  const events = await api.getEvents().catch(() => []);
-  const existing = events.find(e => e.date === christmas.date &&
-    e.title.trim().toLowerCase() === christmas.title.toLowerCase());
-  return existing
-    ? events.map(e => e === existing ? { ...christmas, ...e, image: e.image || christmas.image } : e)
-    : [...events, christmas].sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const events = [...await api.getEvents().catch(() => [])];
+  for (const local of localEvents) {
+    const index = events.findIndex(e => e.date === local.date &&
+      e.title.trim().toLowerCase() === local.title.toLowerCase());
+    if (index < 0) events.push(local);
+    else {
+      const existing = events[index];
+      events[index] = { ...local, ...existing, image: existing.image || local.image };
+    }
+  }
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date());
+  return events.sort((a, b) => {
+    const pastA = a.date < today;
+    const pastB = b.date < today;
+    if (pastA !== pastB) return pastA ? 1 : -1;
+    return (pastA ? -1 : 1) * (a.date + a.time).localeCompare(b.date + b.time);
+  });
 }

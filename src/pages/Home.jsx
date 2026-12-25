@@ -12,10 +12,7 @@ export default function Home() {
 
   useEffect(() => {
     getPublicEvents().then(data => {
-      const now = new Date();
-      setEvents(data.filter(event => new Date(event.date + 'T23:59:59') >= now)
-        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
-        .slice(0, 3));
+      setEvents(data.slice(0, 3));
     }).catch(() => setFailed(true));
   }, []);
 
@@ -27,7 +24,7 @@ export default function Home() {
           <h1>Forette</h1>
           <span>Associazione TreSeiNove APS</span>
         </div>
-        <Link to="/#eventi">Prossimi eventi <ArrowDown /></Link>
+        <Link to="/#eventi">Eventi <ArrowDown /></Link>
       </section>
       <section className="agenda369" id="eventi">
         <header>
@@ -37,12 +34,12 @@ export default function Home() {
         <div role="status">
           {failed ? 'Non riusciamo a caricare il calendario. Riprova più tardi.'
             : !events ? 'Caricamento…'
-            : events.length === 0 ? 'Al momento non ci sono appuntamenti in programma.'
+            : events.length === 0 ? 'Nessun evento disponibile.'
             : events.map(event => (
               <Link key={event.id} to={'/calendario?evento=' + encodeURIComponent(event.id)}>
                 <time dateTime={event.date}>{dateLabel.format(new Date(event.date + 'T12:00'))}</time>
-                <b>{event.schedule && <img src={event.image} alt="" />}{event.title}</b>
-                <span>{event.time} · {event.location}</span>
+                <b>{event.image && <img src={event.image} alt="" />}{event.title}</b>
+                <span>{event.timeLabel || event.time} · {event.location}</span>
                 <ArrowRight/>
               </Link>
             ))}

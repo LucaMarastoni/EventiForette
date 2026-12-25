@@ -10,7 +10,7 @@ export default function EventCard({ event, onAttend, disabledAttend = false }) {
         </a>
       )}
       <div>
-        <time dateTime={event.date}>{formatDate(event.date)} · ore {event.time}</time>
+        <time dateTime={event.date}>{formatDate(event.date)} · {event.timeLabel || `ore ${event.time}`}</time>
         <h2>{event.title}</h2>
         <strong>{event.location}</strong>
         <p>{event.description}</p>
@@ -21,8 +21,8 @@ export default function EventCard({ event, onAttend, disabledAttend = false }) {
               <div key={time}><dt>{time}</dt><dd>{activity}</dd></div>
             ))}
           </dl>
-          <a href={event.source}>Post su Instagram ↗</a>
         </>}
+        {event.source && <a href={event.source}>Post su Instagram ↗</a>}
         {onAttend && event.participants != null && (
           <button className="programme-action" onClick={() => onAttend(event)} disabled={disabledAttend}>
             {disabledAttend ? 'Presenza registrata' : 'Parteciperò'}
