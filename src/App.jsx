@@ -20,8 +20,8 @@ export default function App() {
   }, [location.key]);
 
   useEffect(() => {
-    document.body.classList.toggle('nav-open', menuOpen);
-    return () => document.body.classList.remove('nav-open');
+    document.documentElement.classList.toggle('nav-open', menuOpen);
+    return () => document.documentElement.classList.remove('nav-open');
   }, [menuOpen]);
 
   useEffect(() => {

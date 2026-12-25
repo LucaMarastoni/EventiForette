@@ -34,7 +34,7 @@ body {
   touch-action: manipulation;
 }
 
-body.nav-open,
+html.nav-open,
 body.drawer-open {
   overflow: hidden;
 }
