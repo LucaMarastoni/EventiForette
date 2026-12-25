@@ -61,7 +61,7 @@ export default function Home() {
           <p>Associazione TreSeiNove APS<br/>Via J.F. Kennedy 18, 37068 Vigasio (VR)<br/>C.F. 93327730235</p>
           <address>
             <a href="mailto:eventi@associazione369.it">eventi@associazione369.it</a>
-            <a href="tel:+393404214184">340 421 4184</a>
+            <a href="tel:+393404214184">Giacomo Perina · 340&nbsp;421&nbsp;4184</a>
           </address>
         </div>
         <img loading="lazy" src={import.meta.env.BASE_URL + 'banchetto.webp'} alt="Volontari dell’associazione al banchetto" />
