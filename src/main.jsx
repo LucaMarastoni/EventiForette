@@ -1,10 +1,9 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import App from './App.jsx';
 import Home from './pages/Home.jsx';
 import CalendarPage from './pages/CalendarPage.jsx';
-import TournamentsPage from './pages/TournamentsPage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 import Privacy from './pages/Privacy.jsx';
@@ -22,7 +21,7 @@ createRoot(document.getElementById('root')).render(
           <Route index element={<Home />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="calendario" element={<CalendarPage />} />
-          <Route path="tornei" element={<TournamentsPage />} />
+          <Route path="tornei" element={<Navigate to="/" replace />} />
           <Route path="account" element={<AccountPage />} />
           <Route path="admin" element={<AdminPage />} />
         </Route>

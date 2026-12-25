@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BadgePercent, LogOut, ShieldCheck, Trophy, UserPlus } from 'lucide-react';
+import { BadgePercent, LogOut, ShieldCheck, UserPlus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import CouponQr from '../components/CouponQr.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
@@ -11,17 +11,14 @@ export default function AccountPage() {
   const [user, setUser] = useState(() => getCurrentUser());
   const [form, setForm] = useState({ displayName: '', email: '', pin: '' });
   const [profile, setProfile] = useState(null);
-  const [registrations, setRegistrations] = useState([]);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
     if (!user) {
       setProfile(null);
-      setRegistrations([]);
       return;
     }
     api.getArcadeProfile(user.displayName).then(setProfile).catch(() => setProfile(null));
-    api.getTournamentRegistrations(user.id).then(setRegistrations).catch(() => setRegistrations([]));
   }, [user]);
 
   async function handleSubmit(event) {
@@ -67,7 +64,7 @@ export default function AccountPage() {
       <div className="page narrow-page">
         <section className="auth-card account-auth-card">
           <SectionTitle kicker="Account" title={mode === 'register' ? 'Crea profilo' : 'Accedi'}>
-            Usa un profilo per salvare punteggi, coupon e iscrizioni ai tornei.
+            Usa un profilo per salvare punteggi e coupon.
           </SectionTitle>
           <div className="segmented-control">
             <button type="button" className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>
@@ -150,28 +147,6 @@ export default function AccountPage() {
             ))}
             {activeCoupons.length === 0 && <div className="empty-state">Nessun coupon attivo.</div>}
           </div>
-        </article>
-
-        <article className="account-panel account-panel-wide">
-          <div className="leaderboard-title">
-            <Trophy size={22} />
-            <div>
-              <h3>Tornei</h3>
-              <span>{registrations.length} iscrizioni</span>
-            </div>
-          </div>
-          <div className="account-list">
-            {registrations.map((registration) => (
-              <div key={registration.id} className="account-row">
-                <strong>{registration.tournament?.name || 'Torneo'}</strong>
-                <span>{registration.team_name} · {registration.status}</span>
-              </div>
-            ))}
-            {registrations.length === 0 && <div className="empty-state">Nessuna iscrizione torneo.</div>}
-          </div>
-          <Link className="secondary-button" to="/tornei">
-            Vai ai tornei
-          </Link>
         </article>
       </section>
     </div>

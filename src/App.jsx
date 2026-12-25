@@ -69,9 +69,6 @@ export default function App() {
           <NavLink to="/calendario">
             Calendario
           </NavLink>
-          <NavLink to="/tornei">
-            Tornei
-          </NavLink>
           <Link to="/#chi-siamo">Chi siamo</Link>
           <Link to="/#contatti">Contatti</Link>
           {AUTH_ENABLED && <NavLink to="/account">
